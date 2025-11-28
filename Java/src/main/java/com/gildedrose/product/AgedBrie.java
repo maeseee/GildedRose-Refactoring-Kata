@@ -13,8 +13,4 @@ class AgedBrie extends Product {
             increaseQuality(item);
         }
     }
-
-    private void increaseQuality(Item item) {
-        item.quality = item.quality + 1;
-    }
 }

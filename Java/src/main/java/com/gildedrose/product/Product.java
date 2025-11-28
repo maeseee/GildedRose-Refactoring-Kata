@@ -29,4 +29,8 @@ public class Product {
     protected void decreaseQuality(Item item) {
         item.quality = item.quality - 1;
     }
+
+    protected void increaseQuality(Item item) {
+        item.quality = item.quality + 1;
+    }
 }
