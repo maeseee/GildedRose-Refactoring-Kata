@@ -4,8 +4,8 @@ import com.gildedrose.Item;
 
 public class Product {
     public void updateProduct(Item item) {
-        updateQuality(item);
         updateSellIn(item);
+        updateQuality(item);
         updateQualityConcerningSellIn(item);
     }
 
