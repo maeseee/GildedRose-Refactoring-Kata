@@ -23,9 +23,7 @@ public class Item {
             handleAgedBrie();
         } else if (backstage) {
             handleBackstage();
-        } else if (sulfas) {
-            // Do nothing
-        } else {
+        } else if (!sulfas) {
             handleOtherItems();
         }
     }
