@@ -20,13 +20,7 @@ public class Item {
         boolean sulfas = name.equals("Sulfuras, Hand of Ragnaros");
 
         if (agedBrie) {
-            increaseQualityWithUpperLimit();
-
-            sellIn = sellIn - 1;
-
-            if (sellIn < 0) {
-                increaseQualityWithUpperLimit();
-            }
+            handleAgedBrie();
         } else if (backstage) {
             increaseQualityWithUpperLimit();
 
@@ -58,6 +52,16 @@ public class Item {
                     decreaseQuality();
                 }
             }
+        }
+    }
+
+    private void handleAgedBrie() {
+        increaseQualityWithUpperLimit();
+
+        sellIn = sellIn - 1;
+
+        if (sellIn < 0) {
+            increaseQualityWithUpperLimit();
         }
     }
 
