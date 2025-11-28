@@ -5,7 +5,7 @@ import com.gildedrose.Item;
 class Sulfuras extends Product {
 
     @Override
-    public void secondPart(Item item) {
+    protected void decreaseSellIn(Item item) {
         // Intentionally left empty
     }
 

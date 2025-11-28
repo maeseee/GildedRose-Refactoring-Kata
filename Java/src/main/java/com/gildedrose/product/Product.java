@@ -9,11 +9,8 @@ public class Product {
         }
     }
 
-    public void secondPart(Item item) {
-        item.sellIn = item.sellIn - 1;
-    }
-
     public void thirdPart(Item item) {
+        decreaseSellIn(item);
         if (item.sellIn < 0) {
             if (!item.name.equals("Backstage passes to a TAFKAL80ETC concert")) {
                 if (item.quality > 0) {
@@ -23,6 +20,10 @@ public class Product {
                 item.quality = 0;
             }
         }
+    }
+
+    protected void decreaseSellIn(Item item) {
+        item.sellIn = item.sellIn - 1;
     }
 
     protected void decreaseQuality(Item item) {

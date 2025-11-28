@@ -14,7 +14,6 @@ class GildedRose {
         for (Item item : items) {
             Product product = ProductFactory.getProduct(item.name);
             product.firstPart(item);
-            product.secondPart(item);
             product.thirdPart(item);
         }
     }
