@@ -9,6 +9,9 @@ public class ProductFactory {
         if (itemName.startsWith("Backstage passes")) {
             return new Backstage();
         }
+        if (itemName.startsWith("Sulfuras")) {
+            return new Sulfuras();
+        }
         return new Product();
     }
 }

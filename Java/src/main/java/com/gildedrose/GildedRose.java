@@ -14,11 +14,7 @@ class GildedRose {
         for (Item item : items) {
             Product product = ProductFactory.getProduct(item.name);
             product.firstPart(item);
-
-            if (!item.name.equals("Sulfuras, Hand of Ragnaros")) {
-                item.sellIn = item.sellIn - 1;
-            }
-
+            product.secondPart(item);
             if (item.sellIn < 0) {
                 if (!item.name.equals("Aged Brie")) {
                     if (!item.name.equals("Backstage passes to a TAFKAL80ETC concert")) {

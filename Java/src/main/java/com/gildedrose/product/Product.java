@@ -10,4 +10,8 @@ public class Product {
             }
         }
     }
+
+    public void secondPart(Item item) {
+        item.sellIn = item.sellIn - 1;
+    }
 }
