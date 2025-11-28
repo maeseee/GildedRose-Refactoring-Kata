@@ -10,4 +10,11 @@ class AgedBrie extends Product {
             item.quality = item.quality + 1;
         }
     }
+
+    @Override
+    public void thirdPart(Item item) {
+        if (item.quality < 50) {
+            item.quality = item.quality + 1;
+        }
+    }
 }
