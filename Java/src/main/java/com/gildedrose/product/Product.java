@@ -6,7 +6,7 @@ public class Product {
     public void updateProduct(Item item) {
         updateQuality(item);
         updateSellIn(item);
-        updateQualityPart2(item);
+        updateQualityConcerningSellIn(item);
     }
 
     protected void updateQuality(Item item) {
@@ -28,7 +28,7 @@ public class Product {
         item.quality = item.quality - 1;
     }
 
-    protected void updateQualityPart2(Item item) {
+    protected void updateQualityConcerningSellIn(Item item) {
         if (item.sellIn < 0 && item.quality > 0) {
             decreaseQuality(item);
         }
