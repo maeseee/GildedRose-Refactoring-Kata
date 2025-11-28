@@ -3,34 +3,41 @@ package com.gildedrose.product;
 import com.gildedrose.Item;
 
 public class Product {
-    public void updateProduct(Item item) {
-        updateSellIn(item);
-        updateQuality(item);
+
+    protected final Item item;
+
+    public Product(Item item) {
+        this.item = item;
     }
 
-    protected void updateQuality(Item item) {
+    public void updateProduct() {
+        updateSellIn();
+        updateQuality();
+    }
+
+    protected void updateQuality() {
         if (item.quality > 0) {
-            decreaseQuality(item);
+            decreaseQuality();
         }
         if (item.sellIn < 0 && item.quality > 0) {
-            decreaseQuality(item);
+            decreaseQuality();
         }
     }
 
-    protected void updateSellIn(Item item) {
-        decreaseSellIn(item);
+    protected void updateSellIn() {
+        decreaseSellIn();
 
     }
 
-    protected void decreaseSellIn(Item item) {
+    protected void decreaseSellIn() {
         item.sellIn = item.sellIn - 1;
     }
 
-    protected void decreaseQuality(Item item) {
+    protected void decreaseQuality() {
         item.quality = item.quality - 1;
     }
 
-    protected void increaseQuality(Item item) {
+    protected void increaseQuality() {
         item.quality = item.quality + 1;
     }
 }

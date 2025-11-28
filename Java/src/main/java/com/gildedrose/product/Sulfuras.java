@@ -4,13 +4,17 @@ import com.gildedrose.Item;
 
 class Sulfuras extends Product {
 
+    public Sulfuras(Item item) {
+        super(item);
+    }
+
     @Override
-    protected void decreaseSellIn(Item item) {
+    protected void decreaseSellIn() {
         // Intentionally left empty
     }
 
     @Override
-    protected void decreaseQuality(Item item) {
+    protected void decreaseQuality() {
         // Intentionally left empty
     }
 }

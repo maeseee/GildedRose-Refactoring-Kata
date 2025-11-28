@@ -1,17 +1,19 @@
 package com.gildedrose.product;
 
+import com.gildedrose.Item;
+
 public class ProductFactory {
 
-    public static Product getProduct(String itemName) {
-        if (itemName.startsWith("Aged Brie")) {
-            return new AgedBrie();
+    public static Product getProduct(Item item) {
+        if (item.name.startsWith("Aged Brie")) {
+            return new AgedBrie(item);
         }
-        if (itemName.startsWith("Backstage passes")) {
-            return new Backstage();
+        if (item.name.startsWith("Backstage passes")) {
+            return new Backstage(item);
         }
-        if (itemName.startsWith("Sulfuras")) {
-            return new Sulfuras();
+        if (item.name.startsWith("Sulfuras")) {
+            return new Sulfuras(item);
         }
-        return new Product();
+        return new Product(item);
     }
 }

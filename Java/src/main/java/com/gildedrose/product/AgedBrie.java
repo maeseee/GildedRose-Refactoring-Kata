@@ -4,13 +4,17 @@ import com.gildedrose.Item;
 
 class AgedBrie extends Product {
 
+    public AgedBrie(Item item) {
+        super(item);
+    }
+
     @Override
-    public void updateQuality(Item item) {
+    public void updateQuality() {
         if (item.quality < 50) {
-            increaseQuality(item);
+            increaseQuality();
         }
         if (item.sellIn < 0 && item.quality < 50) {
-            increaseQuality(item);
+            increaseQuality();
         }
     }
 }
