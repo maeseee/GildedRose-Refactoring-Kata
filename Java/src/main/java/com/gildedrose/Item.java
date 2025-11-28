@@ -26,17 +26,7 @@ public class Item {
         } else if (sulfas) {
             // Do nothing
         } else {
-            if (quality > 0) {
-                decreaseQuality();
-            }
-
-            sellIn = sellIn - 1;
-
-            if (sellIn < 0) {
-                if (quality > 0) {
-                    decreaseQuality();
-                }
-            }
+            handleOtherItems();
         }
     }
 
@@ -65,6 +55,20 @@ public class Item {
 
         if (sellIn < 0) {
             quality = 0;
+        }
+    }
+
+    private void handleOtherItems() {
+        if (quality > 0) {
+            decreaseQuality();
+        }
+
+        sellIn = sellIn - 1;
+
+        if (sellIn < 0) {
+            if (quality > 0) {
+                decreaseQuality();
+            }
         }
     }
 
