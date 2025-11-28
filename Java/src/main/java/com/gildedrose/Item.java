@@ -21,23 +21,23 @@ public class Item {
         if (!agedBrie && !backstage) {
             if (quality > 0) {
                 if (!sulfas) {
-                    quality = quality - 1;
+                    decreaseQuality();
                 }
             }
         } else {
             if (quality < 50) {
-                quality = quality + 1;
+                increaseQuality();
 
                 if (backstage) {
                     if (sellIn < 11) {
                         if (quality < 50) {
-                            quality = quality + 1;
+                            increaseQuality();
                         }
                     }
 
                     if (sellIn < 6) {
                         if (quality < 50) {
-                            quality = quality + 1;
+                            increaseQuality();
                         }
                     }
                 }
@@ -53,7 +53,7 @@ public class Item {
                 if (!backstage) {
                     if (quality > 0) {
                         if (!sulfas) {
-                            quality = quality - 1;
+                            decreaseQuality();
                         }
                     }
                 } else {
@@ -61,10 +61,18 @@ public class Item {
                 }
             } else {
                 if (quality < 50) {
-                    quality = quality + 1;
+                    increaseQuality();
                 }
             }
         }
+    }
+
+    private void increaseQuality() {
+        quality = quality + 1;
+    }
+
+    private void decreaseQuality() {
+        quality = quality - 1;
     }
 
     @Override
