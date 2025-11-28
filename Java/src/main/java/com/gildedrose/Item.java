@@ -18,44 +18,45 @@ public class Item {
         boolean agedBrie = name.equals("Aged Brie");
         boolean backstage = name.equals("Backstage passes to a TAFKAL80ETC concert");
         boolean sulfas = name.equals("Sulfuras, Hand of Ragnaros");
-        if (!agedBrie && !backstage) {
-            if (quality > 0) {
-                if (!sulfas) {
-                    decreaseQuality();
-                }
-            }
-        } else {
+
+        if (agedBrie) {
             increaseQualityWithUpperLimit();
 
-            if (backstage) {
-                if (sellIn < 11) {
-                    increaseQualityWithUpperLimit();
-                }
-
-                if (sellIn < 6) {
-                    increaseQualityWithUpperLimit();
-                }
-
-            }
-        }
-
-        if (!sulfas) {
             sellIn = sellIn - 1;
-        }
 
-        if (sellIn < 0) {
-            if (!agedBrie) {
-                if (!backstage) {
-                    if (quality > 0) {
-                        if (!sulfas) {
-                            decreaseQuality();
-                        }
-                    }
-                } else {
-                    quality = 0;
-                }
-            } else {
+            if (sellIn < 0) {
                 increaseQualityWithUpperLimit();
+            }
+        } else if (backstage) {
+            increaseQualityWithUpperLimit();
+
+            if (sellIn < 11) {
+                increaseQualityWithUpperLimit();
+            }
+
+            if (sellIn < 6) {
+                increaseQualityWithUpperLimit();
+            }
+
+            sellIn = sellIn - 1;
+
+            if (sellIn < 0) {
+                quality = 0;
+            }
+
+        } else if (sulfas) {
+            // Do nothing
+        } else {
+            if (quality > 0) {
+                decreaseQuality();
+            }
+
+            sellIn = sellIn - 1;
+
+            if (sellIn < 0) {
+                if (quality > 0) {
+                    decreaseQuality();
+                }
             }
         }
     }
