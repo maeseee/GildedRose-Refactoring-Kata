@@ -30,9 +30,7 @@ public class Item {
 
     private void handleAgedBrie() {
         increaseQualityWithUpperLimit();
-
-        sellIn = sellIn - 1;
-
+        decreaseSellIn();
         if (sellIn < 0) {
             increaseQualityWithUpperLimit();
         }
@@ -40,20 +38,21 @@ public class Item {
 
     private void handleBackstage() {
         increaseQualityWithUpperLimit();
-
         if (sellIn < 11) {
             increaseQualityWithUpperLimit();
         }
-
         if (sellIn < 6) {
             increaseQualityWithUpperLimit();
         }
-
-        sellIn = sellIn - 1;
+        decreaseSellIn();
 
         if (sellIn < 0) {
             quality = 0;
         }
+    }
+
+    private void decreaseSellIn() {
+        sellIn = sellIn - 1;
     }
 
     private void handleOtherItems() {
@@ -61,7 +60,7 @@ public class Item {
             decreaseQuality();
         }
 
-        sellIn = sellIn - 1;
+        decreaseSellIn();
 
         if (sellIn < 0) {
             if (quality > 0) {
