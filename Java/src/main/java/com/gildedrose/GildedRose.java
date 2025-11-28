@@ -11,8 +11,7 @@ class GildedRose {
     }
 
     public void updateQuality() {
-        for (int i = 0; i < items.length; i++) {
-            Item item = items[i];
+        for (Item item : items) {
             Product product = ProductFactory.getProduct(item.name);
             product.firstPart(item);
 
