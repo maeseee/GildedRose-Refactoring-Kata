@@ -12,5 +12,4 @@ class GildedRose {
             item.updateQualityOnItem();
         }
     }
-
 }

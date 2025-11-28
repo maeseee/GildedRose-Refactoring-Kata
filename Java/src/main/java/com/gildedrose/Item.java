@@ -25,22 +25,17 @@ public class Item {
                 }
             }
         } else {
-            if (quality < 50) {
-                increaseQuality();
+            increaseQualityWithUpperLimit();
 
-                if (backstage) {
-                    if (sellIn < 11) {
-                        if (quality < 50) {
-                            increaseQuality();
-                        }
-                    }
-
-                    if (sellIn < 6) {
-                        if (quality < 50) {
-                            increaseQuality();
-                        }
-                    }
+            if (backstage) {
+                if (sellIn < 11) {
+                    increaseQualityWithUpperLimit();
                 }
+
+                if (sellIn < 6) {
+                    increaseQualityWithUpperLimit();
+                }
+
             }
         }
 
@@ -60,15 +55,15 @@ public class Item {
                     quality = 0;
                 }
             } else {
-                if (quality < 50) {
-                    increaseQuality();
-                }
+                increaseQualityWithUpperLimit();
             }
         }
     }
 
-    private void increaseQuality() {
-        quality = quality + 1;
+    private void increaseQualityWithUpperLimit() {
+        if (quality < 50) {
+            quality = quality + 1;
+        }
     }
 
     private void decreaseQuality() {
