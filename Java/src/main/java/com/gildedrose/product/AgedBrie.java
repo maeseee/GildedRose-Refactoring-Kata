@@ -12,8 +12,7 @@ class AgedBrie extends Product {
     }
 
     @Override
-    public void updateSellIn(Item item) {
-        decreaseSellIn(item);
+    protected void updateQualityPart2(Item item) {
         if (item.sellIn < 0 && item.quality < 50) {
             item.quality = item.quality + 1;
         }

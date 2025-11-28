@@ -6,6 +6,7 @@ public class Product {
     public void updateProduct(Item item) {
         updateQuality(item);
         updateSellIn(item);
+        updateQualityPart2(item);
     }
 
     protected void updateQuality(Item item) {
@@ -16,7 +17,7 @@ public class Product {
 
     protected void updateSellIn(Item item) {
         decreaseSellIn(item);
-        updateQualityPart2(item);
+
     }
 
     protected void decreaseSellIn(Item item) {

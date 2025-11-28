@@ -29,5 +29,4 @@ class Backstage extends Product {
             item.quality = 0;
         }
     }
-
 }
