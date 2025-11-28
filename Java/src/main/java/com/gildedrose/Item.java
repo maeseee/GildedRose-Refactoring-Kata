@@ -45,7 +45,6 @@ public class Item {
             increaseQualityWithUpperLimit();
         }
         decreaseSellIn();
-
         if (sellIn < 0) {
             quality = 0;
         }
@@ -56,16 +55,16 @@ public class Item {
     }
 
     private void handleOtherItems() {
-        if (quality > 0) {
-            decreaseQuality();
-        }
-
+        decreaseQualityWithLowerLimit();
         decreaseSellIn();
-
         if (sellIn < 0) {
-            if (quality > 0) {
-                decreaseQuality();
-            }
+            decreaseQualityWithLowerLimit();
+        }
+    }
+
+    private void decreaseQualityWithLowerLimit() {
+        if (quality > 0) {
+            quality = quality - 1;
         }
     }
 
@@ -73,10 +72,6 @@ public class Item {
         if (quality < 50) {
             quality = quality + 1;
         }
-    }
-
-    private void decreaseQuality() {
-        quality = quality - 1;
     }
 
     @Override
