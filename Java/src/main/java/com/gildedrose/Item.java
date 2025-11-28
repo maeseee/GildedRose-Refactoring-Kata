@@ -17,13 +17,13 @@ public class Item {
     void updateQualityOnItem() {
         boolean agedBrie = name.equals("Aged Brie");
         boolean backstage = name.equals("Backstage passes to a TAFKAL80ETC concert");
-        boolean sulfas = name.equals("Sulfuras, Hand of Ragnaros");
+        boolean sulfuras = name.equals("Sulfuras, Hand of Ragnaros");
 
         if (agedBrie) {
             handleAgedBrie();
         } else if (backstage) {
             handleBackstage();
-        } else if (!sulfas) {
+        } else if (!sulfuras) {
             handleOtherItems();
         }
     }
