@@ -15,10 +15,12 @@ public class Item {
     }
 
     void updateQualityOnItem() {
-        if (!name.equals("Aged Brie")
-            && !name.equals("Backstage passes to a TAFKAL80ETC concert")) {
+        boolean agedBrie = name.equals("Aged Brie");
+        boolean backstage = name.equals("Backstage passes to a TAFKAL80ETC concert");
+        boolean sulfas = name.equals("Sulfuras, Hand of Ragnaros");
+        if (!agedBrie && !backstage) {
             if (quality > 0) {
-                if (!name.equals("Sulfuras, Hand of Ragnaros")) {
+                if (!sulfas) {
                     quality = quality - 1;
                 }
             }
@@ -26,7 +28,7 @@ public class Item {
             if (quality < 50) {
                 quality = quality + 1;
 
-                if (name.equals("Backstage passes to a TAFKAL80ETC concert")) {
+                if (backstage) {
                     if (sellIn < 11) {
                         if (quality < 50) {
                             quality = quality + 1;
@@ -42,15 +44,15 @@ public class Item {
             }
         }
 
-        if (!name.equals("Sulfuras, Hand of Ragnaros")) {
+        if (!sulfas) {
             sellIn = sellIn - 1;
         }
 
         if (sellIn < 0) {
-            if (!name.equals("Aged Brie")) {
-                if (!name.equals("Backstage passes to a TAFKAL80ETC concert")) {
+            if (!agedBrie) {
+                if (!backstage) {
                     if (quality > 0) {
-                        if (!name.equals("Sulfuras, Hand of Ragnaros")) {
+                        if (!sulfas) {
                             quality = quality - 1;
                         }
                     }
@@ -66,7 +68,7 @@ public class Item {
     }
 
     @Override
-   public String toString() {
+    public String toString() {
         return this.name + ", " + this.sellIn + ", " + this.quality;
     }
 }
