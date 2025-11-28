@@ -22,22 +22,7 @@ public class Item {
         if (agedBrie) {
             handleAgedBrie();
         } else if (backstage) {
-            increaseQualityWithUpperLimit();
-
-            if (sellIn < 11) {
-                increaseQualityWithUpperLimit();
-            }
-
-            if (sellIn < 6) {
-                increaseQualityWithUpperLimit();
-            }
-
-            sellIn = sellIn - 1;
-
-            if (sellIn < 0) {
-                quality = 0;
-            }
-
+            handleBackstage();
         } else if (sulfas) {
             // Do nothing
         } else {
@@ -62,6 +47,24 @@ public class Item {
 
         if (sellIn < 0) {
             increaseQualityWithUpperLimit();
+        }
+    }
+
+    private void handleBackstage() {
+        increaseQualityWithUpperLimit();
+
+        if (sellIn < 11) {
+            increaseQualityWithUpperLimit();
+        }
+
+        if (sellIn < 6) {
+            increaseQualityWithUpperLimit();
+        }
+
+        sellIn = sellIn - 1;
+
+        if (sellIn < 0) {
+            quality = 0;
         }
     }
 
