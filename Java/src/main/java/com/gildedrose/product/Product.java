@@ -3,23 +3,15 @@ package com.gildedrose.product;
 import com.gildedrose.Item;
 
 public class Product {
-    public void firstPart(Item item) {
+    public void updateQuality(Item item) {
         if (item.quality > 0) {
             decreaseQuality(item);
         }
     }
 
-    public void thirdPart(Item item) {
+    public void updateSellIn(Item item) {
         decreaseSellIn(item);
-        if (item.sellIn < 0) {
-            if (!item.name.equals("Backstage passes to a TAFKAL80ETC concert")) {
-                if (item.quality > 0) {
-                    decreaseQuality(item);
-                }
-            } else {
-                item.quality = 0;
-            }
-        }
+        updateQualityPart2(item);
     }
 
     protected void decreaseSellIn(Item item) {
@@ -28,5 +20,13 @@ public class Product {
 
     protected void decreaseQuality(Item item) {
         item.quality = item.quality - 1;
+    }
+
+    protected void updateQualityPart2(Item item) {
+        if (item.sellIn < 0) {
+            if (item.quality > 0) {
+                decreaseQuality(item);
+            }
+        }
     }
 }

@@ -5,7 +5,7 @@ import com.gildedrose.Item;
 class Backstage extends Product {
 
     @Override
-    public void firstPart(Item item) {
+    public void updateQuality(Item item) {
         if (item.quality < 50) {
             item.quality = item.quality + 1;
 
@@ -22,4 +22,12 @@ class Backstage extends Product {
             }
         }
     }
+
+    @Override
+    protected void updateQualityPart2(Item item) {
+        if (item.sellIn < 0) {
+            item.quality = 0;
+        }
+    }
+
 }

@@ -13,8 +13,8 @@ class GildedRose {
     public void updateQuality() {
         for (Item item : items) {
             Product product = ProductFactory.getProduct(item.name);
-            product.firstPart(item);
-            product.thirdPart(item);
+            product.updateQuality(item);
+            product.updateSellIn(item);
         }
     }
 }
