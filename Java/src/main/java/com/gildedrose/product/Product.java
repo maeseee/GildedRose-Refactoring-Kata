@@ -5,9 +5,7 @@ import com.gildedrose.Item;
 public class Product {
     public void firstPart(Item item) {
         if (item.quality > 0) {
-            if (!item.name.equals("Sulfuras, Hand of Ragnaros")) {
-                item.quality = item.quality - 1;
-            }
+            decreaseQuality(item);
         }
     }
 
@@ -18,12 +16,14 @@ public class Product {
     public void thirdPart(Item item) {
         if (!item.name.equals("Backstage passes to a TAFKAL80ETC concert")) {
             if (item.quality > 0) {
-                if (!item.name.equals("Sulfuras, Hand of Ragnaros")) {
-                    item.quality = item.quality - 1;
-                }
+                decreaseQuality(item);
             }
         } else {
             item.quality = 0;
         }
+    }
+
+    protected void decreaseQuality(Item item) {
+        item.quality = item.quality - 1;
     }
 }

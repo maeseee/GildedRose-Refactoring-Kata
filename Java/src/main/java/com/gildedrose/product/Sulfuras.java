@@ -8,4 +8,9 @@ class Sulfuras extends Product {
     public void secondPart(Item item) {
         // Intentionally left empty
     }
+
+    @Override
+    protected void decreaseQuality(Item item) {
+        // Intentionally left empty
+    }
 }
