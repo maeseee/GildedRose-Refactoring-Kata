@@ -14,12 +14,14 @@ public class Product {
     }
 
     public void thirdPart(Item item) {
-        if (!item.name.equals("Backstage passes to a TAFKAL80ETC concert")) {
-            if (item.quality > 0) {
-                decreaseQuality(item);
+        if (item.sellIn < 0) {
+            if (!item.name.equals("Backstage passes to a TAFKAL80ETC concert")) {
+                if (item.quality > 0) {
+                    decreaseQuality(item);
+                }
+            } else {
+                item.quality = 0;
             }
-        } else {
-            item.quality = 0;
         }
     }
 

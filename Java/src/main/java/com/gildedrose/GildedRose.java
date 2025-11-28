@@ -15,9 +15,7 @@ class GildedRose {
             Product product = ProductFactory.getProduct(item.name);
             product.firstPart(item);
             product.secondPart(item);
-            if (item.sellIn < 0) {
-                product.thirdPart(item);
-            }
+            product.thirdPart(item);
         }
     }
 }
