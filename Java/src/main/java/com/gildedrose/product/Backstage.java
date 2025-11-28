@@ -21,10 +21,6 @@ class Backstage extends Product {
                 }
             }
         }
-    }
-
-    @Override
-    protected void updateQualityConcerningSellIn(Item item) {
         if (item.sellIn < 0) {
             item.quality = 0;
         }

@@ -6,11 +6,13 @@ public class Product {
     public void updateProduct(Item item) {
         updateSellIn(item);
         updateQuality(item);
-        updateQualityConcerningSellIn(item);
     }
 
     protected void updateQuality(Item item) {
         if (item.quality > 0) {
+            decreaseQuality(item);
+        }
+        if (item.sellIn < 0 && item.quality > 0) {
             decreaseQuality(item);
         }
     }
@@ -26,11 +28,5 @@ public class Product {
 
     protected void decreaseQuality(Item item) {
         item.quality = item.quality - 1;
-    }
-
-    protected void updateQualityConcerningSellIn(Item item) {
-        if (item.sellIn < 0 && item.quality > 0) {
-            decreaseQuality(item);
-        }
     }
 }
