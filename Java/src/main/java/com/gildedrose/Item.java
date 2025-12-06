@@ -34,24 +34,14 @@ public class Item {
         }
     }
 
-    private void updateOthers() {
-        decreaseQuality();
+    private void updateAgedBrie() {
+        increaseQuality();
 
         decreaseSellIn();
 
         if (sellIn < 0) {
-            decreaseQuality();
+            increaseQuality();
         }
-    }
-
-    private void decreaseQuality() {
-        if (quality > 0) {
-            quality = quality - 1;
-        }
-    }
-
-    private void decreaseSellIn() {
-        sellIn = sellIn - 1;
     }
 
     private void updateBackstage() {
@@ -74,20 +64,29 @@ public class Item {
         }
     }
 
+    private void updateOthers() {
+        decreaseQuality();
+
+        decreaseSellIn();
+
+        if (sellIn < 0) {
+            decreaseQuality();
+        }
+    }
+
+    private void decreaseQuality() {
+        if (quality > 0) {
+            quality = quality - 1;
+        }
+    }
+
+    private void decreaseSellIn() {
+        sellIn = sellIn - 1;
+    }
+
     private void increaseQuality() {
         if (quality < 50) {
             quality = quality + 1;
         }
     }
-
-    private void updateAgedBrie() {
-        increaseQuality();
-
-        decreaseSellIn();
-
-        if (sellIn < 0) {
-            increaseQuality();
-        }
-    }
-
 }
