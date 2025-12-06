@@ -14,59 +14,75 @@ public class Item {
         this.quality = quality;
     }
 
-   @Override
-   public String toString() {
+    @Override
+    public String toString() {
         return this.name + ", " + this.sellIn + ", " + this.quality;
     }
 
     void updateItem() {
         boolean agedBrie = name.equals("Aged Brie");
-        if (!agedBrie
-            && !name.equals("Backstage passes to a TAFKAL80ETC concert")) {
-            if (quality > 0) {
-                if (!name.equals("Sulfuras, Hand of Ragnaros")) {
-                    quality = quality - 1;
-                }
-            }
+        boolean backstage = name.equals("Backstage passes to a TAFKAL80ETC concert");
+        boolean sulfuras = name.equals("Sulfuras, Hand of Ragnaros");
+        if (agedBrie) {
+            updateAgedBrie();
+        } else if (backstage) {
+            updateBackstage();
+        } else if (sulfuras) {
+            // do nothing
         } else {
-            if (quality < 50) {
-                quality = quality + 1;
+            updateOthers();
+        }
+    }
 
-                if (name.equals("Backstage passes to a TAFKAL80ETC concert")) {
-                    if (sellIn < 11) {
-                        if (quality < 50) {
-                            quality = quality + 1;
-                        }
-                    }
-
-                    if (sellIn < 6) {
-                        if (quality < 50) {
-                            quality = quality + 1;
-                        }
-                    }
-                }
-            }
+    private void updateOthers() {
+        if (quality > 0) {
+            quality = quality - 1;
         }
 
-        if (!name.equals("Sulfuras, Hand of Ragnaros")) {
-            sellIn = sellIn - 1;
-        }
+        sellIn = sellIn - 1;
 
         if (sellIn < 0) {
-            if (!agedBrie) {
-                if (!name.equals("Backstage passes to a TAFKAL80ETC concert")) {
-                    if (quality > 0) {
-                        if (!name.equals("Sulfuras, Hand of Ragnaros")) {
-                            quality = quality - 1;
-                        }
-                    }
-                } else {
-                    quality = 0;
-                }
-            } else {
+            if (quality > 0) {
+                quality = quality - 1;
+            }
+        }
+    }
+
+    private void updateBackstage() {
+        if (quality < 50) {
+            quality = quality + 1;
+
+            if (sellIn < 11) {
                 if (quality < 50) {
                     quality = quality + 1;
                 }
+            }
+
+            if (sellIn < 6) {
+                if (quality < 50) {
+                    quality = quality + 1;
+                }
+            }
+        }
+
+        sellIn = sellIn - 1;
+
+        if (sellIn < 0) {
+            quality = 0;
+        }
+    }
+
+    private void updateAgedBrie() {
+        if (quality < 50) {
+            quality = quality + 1;
+
+        }
+
+        sellIn = sellIn - 1;
+
+        if (sellIn < 0) {
+            if (quality < 50) {
+                quality = quality + 1;
             }
         }
     }
