@@ -27,9 +27,7 @@ public class Item {
             updateAgedBrie();
         } else if (backstage) {
             updateBackstage();
-        } else if (sulfuras) {
-            // do nothing
-        } else {
+        } else if (!sulfuras) {
             updateOthers();
         }
     }
