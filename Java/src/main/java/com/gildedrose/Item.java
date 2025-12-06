@@ -50,18 +50,14 @@ public class Item {
 
     private void updateBackstage() {
         if (quality < 50) {
-            quality = quality + 1;
+            increaseQuality();
 
             if (sellIn < 11) {
-                if (quality < 50) {
-                    quality = quality + 1;
-                }
+                increaseQualityIfLowerThanMax();
             }
 
             if (sellIn < 6) {
-                if (quality < 50) {
-                    quality = quality + 1;
-                }
+                increaseQualityIfLowerThanMax();
             }
         }
 
@@ -72,18 +68,23 @@ public class Item {
         }
     }
 
-    private void updateAgedBrie() {
+    private void increaseQualityIfLowerThanMax() {
         if (quality < 50) {
-            quality = quality + 1;
-
+            increaseQuality();
         }
+    }
+
+    private void updateAgedBrie() {
+        increaseQualityIfLowerThanMax();
 
         sellIn = sellIn - 1;
 
         if (sellIn < 0) {
-            if (quality < 50) {
-                quality = quality + 1;
-            }
+            increaseQualityIfLowerThanMax();
         }
+    }
+
+    private void increaseQuality() {
+        quality = quality + 1;
     }
 }
