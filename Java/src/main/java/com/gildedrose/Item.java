@@ -17,17 +17,18 @@ public class Item {
     void updateItem(Item item) {
         boolean agedBrie = item.name.equals("Aged Brie");
         boolean backstage = item.name.equals("Backstage passes to a TAFKAL80ETC concert");
+        boolean sulfuras = item.name.equals("Sulfuras, Hand of Ragnaros");
         if (agedBrie) {
             updateAgedBrie(item);
         } else if (backstage) {
             updateBackstage(item);
-        }
+        } else if (sulfuras) {
 
-        else {
+        } else {
             if (!agedBrie
                 && !backstage) {
                 if (item.quality > 0) {
-                    if (!item.name.equals("Sulfuras, Hand of Ragnaros")) {
+                    if (!sulfuras) {
                         item.quality = item.quality - 1;
                     }
                 }
@@ -51,7 +52,7 @@ public class Item {
                 }
             }
 
-            if (!item.name.equals("Sulfuras, Hand of Ragnaros")) {
+            if (!sulfuras) {
                 item.sellIn = item.sellIn - 1;
             }
 
@@ -59,7 +60,7 @@ public class Item {
                 if (!agedBrie) {
                     if (!backstage) {
                         if (item.quality > 0) {
-                            if (!item.name.equals("Sulfuras, Hand of Ragnaros")) {
+                            if (!sulfuras) {
                                 item.quality = item.quality - 1;
                             }
                         }
@@ -114,7 +115,7 @@ public class Item {
     }
 
     @Override
-   public String toString() {
+    public String toString() {
         return this.name + ", " + this.sellIn + ", " + this.quality;
     }
 }
