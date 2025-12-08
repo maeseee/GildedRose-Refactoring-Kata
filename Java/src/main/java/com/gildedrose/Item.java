@@ -22,9 +22,7 @@ public class Item {
             updateAgedBrie(item);
         } else if (backstage) {
             updateBackstage(item);
-        } else if (sulfuras) {
-
-        } else {
+        } else if (!sulfuras) {
             updateNormalItem(item);
         }
     }
