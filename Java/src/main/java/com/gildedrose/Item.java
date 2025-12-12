@@ -30,7 +30,7 @@ public class Item {
     private void updateAgedBrie(Item item) {
         increaseQuality(item);
 
-        item.sellIn = item.sellIn - 1;
+        decreaseSellIn(item);
 
         if (item.sellIn < 0) {
             increaseQuality(item);
@@ -50,7 +50,7 @@ public class Item {
             }
         }
 
-        item.sellIn = item.sellIn - 1;
+        decreaseSellIn(item);
 
         if (item.sellIn < 0) {
             item.quality = 0;
@@ -62,7 +62,7 @@ public class Item {
             item.quality = item.quality - 1;
         }
 
-        item.sellIn = item.sellIn - 1;
+        decreaseSellIn(item);
 
         if (item.sellIn < 0) {
             if (item.quality > 0) {
@@ -75,6 +75,10 @@ public class Item {
         if (item.quality < 50) {
             item.quality = item.quality + 1;
         }
+    }
+
+    private void decreaseSellIn(Item item) {
+        item.sellIn = item.sellIn - 1;
     }
 
     @Override
