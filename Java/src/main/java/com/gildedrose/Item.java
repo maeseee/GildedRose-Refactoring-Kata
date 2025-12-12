@@ -14,7 +14,7 @@ public class Item {
         this.quality = quality;
     }
 
-    static void updateQualityPerItem(Item item) {
+    void updateQualityPerItem(Item item) {
         if (!item.name.equals("Aged Brie")
             && !item.name.equals("Backstage passes to a TAFKAL80ETC concert")) {
             if (item.quality > 0) {
