@@ -38,9 +38,8 @@ public class Item {
     }
 
     private void updateBackstage(Item item) {
+        increaseQuality(item);
         if (item.quality < 50) {
-            item.quality = item.quality + 1;
-
             if (item.sellIn < 11) {
                 increaseQuality(item);
             }
