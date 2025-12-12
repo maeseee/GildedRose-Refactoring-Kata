@@ -23,40 +23,17 @@ public class Item {
         } else if (backstage) {
             updateBackstage(item);
         } else if (sulfuras) {
+
+        } else {
             if (item.quality > 0) {
-                if (!sulfuras) {
-                    item.quality = item.quality - 1;
-                }
+                item.quality = item.quality - 1;
             }
 
-            if (!sulfuras) {
-                item.sellIn = item.sellIn - 1;
-            }
+            item.sellIn = item.sellIn - 1;
 
             if (item.sellIn < 0) {
                 if (item.quality > 0) {
-                    if (!sulfuras) {
-                        item.quality = item.quality - 1;
-                    }
-                }
-            }
-        }
-        else {
-            if (item.quality > 0) {
-                if (!sulfuras) {
                     item.quality = item.quality - 1;
-                }
-            }
-
-            if (!sulfuras) {
-                item.sellIn = item.sellIn - 1;
-            }
-
-            if (item.sellIn < 0) {
-                if (item.quality > 0) {
-                    if (!sulfuras) {
-                        item.quality = item.quality - 1;
-                    }
                 }
             }
         }
