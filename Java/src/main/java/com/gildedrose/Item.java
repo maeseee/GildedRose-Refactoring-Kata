@@ -17,25 +17,44 @@ public class Item {
     void updateQualityPerItem(Item item) {
         boolean agedBrie = item.name.equals("Aged Brie");
         boolean backstage = item.name.equals("Backstage passes to a TAFKAL80ETC concert");
+        boolean sulfuras = item.name.equals("Sulfuras, Hand of Ragnaros");
         if (agedBrie) {
             updateAgedBrie(item);
         } else if (backstage) {
             updateBackstage(item);
-        }
-        else {
+        } else if (sulfuras) {
             if (item.quality > 0) {
-                if (!item.name.equals("Sulfuras, Hand of Ragnaros")) {
+                if (!sulfuras) {
                     item.quality = item.quality - 1;
                 }
             }
 
-            if (!item.name.equals("Sulfuras, Hand of Ragnaros")) {
+            if (!sulfuras) {
                 item.sellIn = item.sellIn - 1;
             }
 
             if (item.sellIn < 0) {
                 if (item.quality > 0) {
-                    if (!item.name.equals("Sulfuras, Hand of Ragnaros")) {
+                    if (!sulfuras) {
+                        item.quality = item.quality - 1;
+                    }
+                }
+            }
+        }
+        else {
+            if (item.quality > 0) {
+                if (!sulfuras) {
+                    item.quality = item.quality - 1;
+                }
+            }
+
+            if (!sulfuras) {
+                item.sellIn = item.sellIn - 1;
+            }
+
+            if (item.sellIn < 0) {
+                if (item.quality > 0) {
+                    if (!sulfuras) {
                         item.quality = item.quality - 1;
                     }
                 }
