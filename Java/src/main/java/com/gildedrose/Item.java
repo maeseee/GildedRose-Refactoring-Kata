@@ -14,7 +14,7 @@ public class Item {
         this.quality = quality;
     }
 
-    void updateQualityPerItem(Item item) {
+    void updateQuality(Item item) {
         boolean agedBrie = item.name.equals("Aged Brie");
         boolean backstage = item.name.equals("Backstage passes to a TAFKAL80ETC concert");
         boolean sulfuras = item.name.equals("Sulfuras, Hand of Ragnaros");

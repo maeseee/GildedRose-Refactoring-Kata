@@ -9,7 +9,7 @@ class GildedRose {
 
     public void updateQuality() {
         for (Item item : items) {
-            item.updateQualityPerItem(item);
+            item.updateQuality(item);
         }
     }
 }
