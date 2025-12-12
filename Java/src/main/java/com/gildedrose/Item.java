@@ -57,22 +57,24 @@ public class Item {
     }
 
     private void updateGeneralItems(Item item) {
-        if (item.quality > 0) {
-            item.quality = item.quality - 1;
-        }
+        decreaseQuality(item);
 
         decreaseSellIn(item);
 
         if (isSellInDatePassed(item)) {
-            if (item.quality > 0) {
-                item.quality = item.quality - 1;
-            }
+            decreaseQuality(item);
         }
     }
 
     private void increaseQuality(Item item) {
         if (item.quality < 50) {
             item.quality = item.quality + 1;
+        }
+    }
+
+    private void decreaseQuality(Item item) {
+        if (item.quality > 0) {
+            item.quality = item.quality - 1;
         }
     }
 
