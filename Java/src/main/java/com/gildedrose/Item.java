@@ -32,7 +32,7 @@ public class Item {
 
         decreaseSellIn(item);
 
-        if (item.sellIn < 0) {
+        if (isSellInDatePassed(item)) {
             increaseQuality(item);
         }
     }
@@ -51,7 +51,7 @@ public class Item {
 
         decreaseSellIn(item);
 
-        if (item.sellIn < 0) {
+        if (isSellInDatePassed(item)) {
             item.quality = 0;
         }
     }
@@ -63,7 +63,7 @@ public class Item {
 
         decreaseSellIn(item);
 
-        if (item.sellIn < 0) {
+        if (isSellInDatePassed(item)) {
             if (item.quality > 0) {
                 item.quality = item.quality - 1;
             }
@@ -78,6 +78,10 @@ public class Item {
 
     private void decreaseSellIn(Item item) {
         item.sellIn = item.sellIn - 1;
+    }
+
+    private boolean isSellInDatePassed(Item item) {
+        return item.sellIn < 0;
     }
 
     @Override
